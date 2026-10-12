@@ -1,5 +1,4 @@
 $kind: http-request
-name: checkin
 url: "{{BASE_URL}}attendance/check-in"
 method: POST
 body:

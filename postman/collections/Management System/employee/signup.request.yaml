@@ -1,6 +1,5 @@
 $kind: http-request
-name: signup
-url: "{{b"
+url: "{{BASE_URL}}auth/api/auth/users"
 method: POST
 body:
   type: json

@@ -1,12 +1,19 @@
 $kind: http-request
-name: GetAllUsers
-url: "{{BASE_URL}}users"
-method: GET
+url: "{{BASE_URL}}auth/users"
+method: POST
 body:
   type: json
-  content: ""
+  content: "{\r
+
+    \    \"name\": \"Ahmad Ali\",\r
+
+    \    \"email\": \"ahmad63@gmail.com\",\r
+
+    \    \"password\": \"ahmad12345\"\r
+
+    }"
 auth:
   type: bearer
   credentials:
-    token: '{{bearer_token_1c9o}}'
+    token: "{{bearer_token_1c9o}}"
 order: 432739571862400
