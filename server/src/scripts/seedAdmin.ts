@@ -15,7 +15,10 @@ const seedAdmin = async (): Promise<void> => {
   const existing = await userRepository.findByEmail(email);
 
   if (existing) {
-    logger.info({ email }, "Admin account already exists — nothing to do");
+    existing.password = env.ADMIN_PASSWORD;
+    existing.isActive = true;
+    await existing.save();
+    logger.info({ email }, "Admin account already exists — password synchronized with ADMIN_PASSWORD");
     return;
   }
 

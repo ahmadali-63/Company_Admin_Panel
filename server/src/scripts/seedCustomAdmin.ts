@@ -38,7 +38,15 @@ const seedCustomAdmin = async (): Promise<void> => {
   const existing = await userRepository.findByEmail(email);
 
   if (existing) {
-    console.log(`\n\x1b[31m❌ Admin account with email ${email} already exists.\x1b[0m\n`);
+    existing.name = name;
+    existing.password = password;
+    existing.role = ROLE.ADMIN;
+    existing.department = department;
+    existing.designation = designation;
+    if (phone) existing.phone = phone;
+    existing.isActive = true;
+    await existing.save();
+    console.log(`\n\x1b[32m✅ Successfully updated admin account & password: ${name} (${email})\x1b[0m\n`);
     return;
   }
 

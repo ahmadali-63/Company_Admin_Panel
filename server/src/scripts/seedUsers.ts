@@ -186,11 +186,14 @@ export const seedUsers = async (): Promise<void> => {
     const email = item.email.toLowerCase().trim();
     let user = await UserModel.findOne({ email });
 
+    const adminPassword = process.env.ADMIN_PASSWORD || "Admin@12345";
+    const userPassword = item.role === ROLE.ADMIN ? adminPassword : DEFAULT_PASSWORD;
+
     if (!user) {
       user = new UserModel({
         name: item.name,
         email,
-        password: DEFAULT_PASSWORD,
+        password: userPassword,
         role: item.role,
         department: item.department,
         designation: item.designation,
@@ -207,7 +210,7 @@ export const seedUsers = async (): Promise<void> => {
       user.role = item.role;
       user.department = item.department;
       user.designation = item.designation;
-      user.password = DEFAULT_PASSWORD; // Update/reset password
+      user.password = userPassword; // Update/reset password
       user.isActive = item.isActive ?? true;
       await user.save();
       logger.info({ email, role: item.role }, "Updated existing user");
