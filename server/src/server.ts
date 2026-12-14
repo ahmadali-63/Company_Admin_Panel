@@ -23,7 +23,7 @@ const start = async (): Promise<void> => {
 
   let shuttingDown = false;
 
-  const shutdown = async (signal: string): Promise<void> => {
+  const shutdown = async (signal: string, exitCode = 0): Promise<void> => {
     if (shuttingDown) return;
     shuttingDown = true;
 
@@ -37,29 +37,36 @@ const start = async (): Promise<void> => {
     timer.unref();
 
     try {
-      await new Promise<void>((resolve, reject) => {
-        server.close((err) => (err ? reject(err) : resolve()));
-      });
+      if (server.listening) {
+        await new Promise<void>((resolve, reject) => {
+          server.close((err) => (err ? reject(err) : resolve()));
+        });
+      }
       await disconnectDB();
       logger.info("Shutdown complete");
-      process.exit(0);
+      process.exit(exitCode);
     } catch (error) {
       logger.error({ err: error }, "Error during shutdown");
       process.exit(1);
     }
   };
 
+  server.on("error", (error) => {
+    logger.fatal({ err: error, port: env.PORT }, "HTTP server error");
+    void shutdown("serverError", 1);
+  });
+
   process.on("SIGTERM", () => void shutdown("SIGTERM"));
   process.on("SIGINT", () => void shutdown("SIGINT"));
 
   process.on("unhandledRejection", (reason) => {
     logger.fatal({ err: reason }, "Unhandled promise rejection");
-    void shutdown("unhandledRejection");
+    void shutdown("unhandledRejection", 1);
   });
 
   process.on("uncaughtException", (error) => {
     logger.fatal({ err: error }, "Uncaught exception");
-    void shutdown("uncaughtException");
+    void shutdown("uncaughtException", 1);
   });
 };
 
