@@ -137,7 +137,7 @@ const Register = () => {
                   <input
                     type="text"
                     required
-                    placeholder="John Doe"
+                    placeholder="Enter your full name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="w-full pl-10 pr-4 py-2.5 bg-slate-950/80 border border-slate-800 rounded-xl text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
@@ -152,7 +152,7 @@ const Register = () => {
                   <input
                     type="email"
                     required
-                    placeholder="john@example.com"
+                    placeholder="Enter your email address"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full pl-10 pr-4 py-2.5 bg-slate-950/80 border border-slate-800 rounded-xl text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
@@ -169,7 +169,7 @@ const Register = () => {
                   <input
                     type="password"
                     required
-                    placeholder="••••••••"
+                    placeholder="*********"
                     value={formData.password}
                     onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                     className="w-full pl-10 pr-4 py-2.5 bg-slate-950/80 border border-slate-800 rounded-xl text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
@@ -199,7 +199,7 @@ const Register = () => {
                 <label className="text-xs font-semibold text-slate-300">Phone</label>
                 <input
                   type="text"
-                  placeholder="+1 (555) 000-0000"
+                  placeholder="Enter your phone number"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                   className="w-full px-3 py-2.5 bg-slate-950/80 border border-slate-800 rounded-xl text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
@@ -210,7 +210,7 @@ const Register = () => {
                 <label className="text-xs font-semibold text-slate-300">Department</label>
                 <input
                   type="text"
-                  placeholder="Engineering"
+                  placeholder="Enter your department"
                   value={formData.department}
                   onChange={(e) => setFormData({ ...formData, department: e.target.value })}
                   className="w-full px-3 py-2.5 bg-slate-950/80 border border-slate-800 rounded-xl text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
@@ -221,7 +221,7 @@ const Register = () => {
                 <label className="text-xs font-semibold text-slate-300">Designation</label>
                 <input
                   type="text"
-                  placeholder="Software Engineer"
+                  placeholder="Enter your designation"
                   value={formData.designation}
                   onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
                   className="w-full px-3 py-2.5 bg-slate-950/80 border border-slate-800 rounded-xl text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
