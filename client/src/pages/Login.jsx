@@ -26,23 +26,34 @@ const Login = () => {
     e.preventDefault();
     setError("");
 
-    if (!email || !password) {
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || !password) {
       setError("Please fill in all fields.");
       return;
     }
 
     try {
       setLoading(true);
-      const result = await login(email, password);
+      const result = await login(trimmedEmail, password);
       if (result.success) {
         navigate("/dashboard");
       } else {
         setError(result.message || "Invalid credentials.");
       }
     } catch (err) {
-      setError(
-        err.response?.data?.message || "Login failed. Please check your credentials."
-      );
+      const apiError = err.response?.data;
+      if (!err.response || err.response.status >= 500) {
+        setError(
+          apiError?.message ||
+            "Unable to reach the server. Please ensure the backend server is running."
+        );
+      } else if (Array.isArray(apiError?.errors) && apiError.errors.length > 0) {
+        setError(apiError.errors[0]);
+      } else {
+        setError(
+          apiError?.message || "Login failed. Please check your credentials."
+        );
+      }
     } finally {
       setLoading(false);
     }

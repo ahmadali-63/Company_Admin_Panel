@@ -1,8 +1,8 @@
 import rateLimit from "express-rate-limit";
 
-import { env, isTest } from "../../config/env.js";
+import { env, isDevelopment, isTest } from "../../config/env.js";
 
-const skip = () => isTest;
+const skip = () => isTest || isDevelopment;
 
 export const globalRateLimiter = rateLimit({
   windowMs: env.RATE_LIMIT_WINDOW_MS,

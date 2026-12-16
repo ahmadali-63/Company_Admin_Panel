@@ -12,9 +12,11 @@ export const passwordSchema = z
   .min(8, "must be at least 8 characters")
   .max(128);
 
+const normalizedEmail = z.string().trim().toLowerCase().pipe(z.email());
+
 export const createUserSchema = z.object({
   name: z.string().trim().min(1, "is required").max(100),
-  email: z.email().toLowerCase().trim(),
+  email: normalizedEmail,
   password: passwordSchema,
   role: z.enum(ROLES),
   phone: z.string().trim().max(30).default(""),
@@ -28,7 +30,7 @@ export const createUserSchema = z.object({
 export const updateUserSchema = z
   .object({
     name: z.string().trim().min(1).max(100),
-    email: z.email().toLowerCase().trim(),
+    email: normalizedEmail,
     password: passwordSchema,
     role: z.enum(ROLES),
     phone: z.string().trim().max(30),

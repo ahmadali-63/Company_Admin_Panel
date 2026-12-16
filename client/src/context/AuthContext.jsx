@@ -6,7 +6,14 @@ const AuthContext = createContext(null);
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
     const savedUser = localStorage.getItem("user");
-    return savedUser ? JSON.parse(savedUser) : null;
+    if (!savedUser) return null;
+    try {
+      return JSON.parse(savedUser);
+    } catch {
+      localStorage.removeItem("user");
+      localStorage.removeItem("token");
+      return null;
+    }
   });
   const [token, setToken] = useState(() => localStorage.getItem("token") || null);
   const [loading, setLoading] = useState(true);
@@ -30,14 +37,18 @@ export const AuthProvider = ({ children }) => {
     fetchCurrentUser();
   }, [token]);
 
+  const persistSession = (newToken, userData) => {
+    localStorage.setItem("token", newToken);
+    localStorage.setItem("user", JSON.stringify(userData));
+    setToken(newToken);
+    setUser(userData);
+  };
+
   const login = async (email, password) => {
     const res = await API.post("/auth/login", { email, password });
     if (res.data.success) {
       const { token: newToken, user: userData } = res.data;
-      setToken(newToken);
-      setUser(userData);
-      localStorage.setItem("token", newToken);
-      localStorage.setItem("user", JSON.stringify(userData));
+      persistSession(newToken, userData);
       return { success: true, user: userData };
     }
     return { success: false, message: res.data.message };
@@ -47,10 +58,7 @@ export const AuthProvider = ({ children }) => {
     const res = await API.post("/auth/register", formData);
     if (res.data.success) {
       const { token: newToken, user: userData } = res.data;
-      setToken(newToken);
-      setUser(userData);
-      localStorage.setItem("token", newToken);
-      localStorage.setItem("user", JSON.stringify(userData));
+      persistSession(newToken, userData);
       return { success: true, user: userData };
     }
     return { success: false, message: res.data.message };

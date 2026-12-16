@@ -2,8 +2,15 @@ import { z } from "zod";
 
 import { passwordSchema } from "../user/user.schema.js";
 
+const trimmedEmail = (message?: string) =>
+  z
+    .string()
+    .trim()
+    .toLowerCase()
+    .pipe(message ? z.email(message) : z.email());
+
 export const loginSchema = z.object({
-  email: z.email("Email and password are required.").toLowerCase().trim(),
+  email: trimmedEmail("Email and password are required."),
   password: z.string().min(1, "Email and password are required."),
 });
 
@@ -14,7 +21,7 @@ export const loginSchema = z.object({
  */
 export const signupSchema = z.object({
   name: z.string().trim().min(1, "is required").max(100),
-  email: z.email().toLowerCase().trim(),
+  email: trimmedEmail(),
   password: passwordSchema,
   phone: z.string().trim().max(30).default(""),
   department: z.string().trim().max(100).default(""),
